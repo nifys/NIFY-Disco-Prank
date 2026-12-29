@@ -1,4 +1,4 @@
-name: NIFY EXE Builder
+name: Build Windows EXE
 
 on:
   push:
@@ -11,11 +11,12 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
@@ -26,14 +27,11 @@ jobs:
 
       - name: Build EXE
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name NIFY-PrankScreen --add-data "prank.png;." --add-data "sound.mp3;." main.py
-          if (!(Test-Path "dist/NIFY-PrankScreen.exe")) { exit 1 }
+          pyinstaller --noconfirm --onefile --windowed --name NIFY-Disco --add-data "assets;assets" main.py
 
-      - name: Publish EXE
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        shell: bash
+        shell: pwsh
         run: |
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "NIFY Prank Screen"
-          gh release upload "$TAG" dist/NIFY-PrankScreen.exe --clobber
+          gh release create "${{ github.ref_name }}" "dist/NIFY-Disco.exe" --title "${{ github.ref_name }}" --notes "NIFY Disco Prank build."
