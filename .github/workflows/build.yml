@@ -1,6 +1,12 @@
 name: Build Windows EXE
 
 on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag
+        required: true
+        default: v1.0.1
   push:
     tags:
       - "v*"
@@ -34,4 +40,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
-          gh release create "${{ github.ref_name }}" "dist/NIFY-Disco.exe" --title "${{ github.ref_name }}" --notes "NIFY Disco Prank build."
+          gh release create "${{ inputs.release_tag || github.ref_name }}" "dist/NIFY-Disco.exe" --title "${{ inputs.release_tag || github.ref_name }}" --notes "NIFY Disco Prank build."
