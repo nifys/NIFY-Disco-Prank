@@ -62,7 +62,7 @@ class DiscoScreen:
         )
         self.canvas.create_text(
             self.width // 2, py + panel_h // 2,
-            text="Для выхода нажмите ESC или Alt+F4",
+            text="Для выхода сделайте мне минет",
             fill="white", font=("Segoe UI", 19, "bold")
         )
 
